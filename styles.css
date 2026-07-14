@@ -1,0 +1,276 @@
+/* 1. CENTRALIZED DESIGN TOKENS (THE THEMES) */
+:root {
+  /* Theme 1: Default Monochrome Light */
+    --color-bg: #FFFFFF;
+    --color-surface: #FAFAFA;
+    --color-border: #E5E5E5;
+    --color-text-primary: #0A0A0A;
+    --color-text-secondary: #737373;
+    --color-accent: #0A0A0A;
+    --color-accent-text: #FFFFFF;
+    
+    --radius-md: 12px;
+    --radius-sm: 8px;
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Theme 2: Monochrome Dark */
+:root:has(#theme-dark:checked) {
+    --color-bg: #000000;
+    --color-surface: #0A0A0A;
+    --color-border: #262626;
+    --color-text-primary: #FAFAFA;
+    --color-text-secondary: #888888;
+    --color-accent: #FAFAFA;
+    --color-accent-text: #000000;
+}
+
+/* Theme 3: Custom Retro Amber */
+:root:has(#theme-retro:checked) {
+    --color-bg: #12100E;
+    --color-surface: #1C1814;
+    --color-border: #423525;
+    --color-text-primary: #FB9E26;
+    --color-text-secondary: #B1834F;
+    --color-accent: #FB9E26;
+    --color-accent-text: #12100E;
+}
+
+/* 2. GLOBAL BASE STYLING */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-sans);
+    transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body {
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
+    min-height: 100vh;
+}
+
+/* Screen Reader Utility for inputs */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+.app-container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+/* Header & Brand Area */
+.header {
+    border-bottom: 1px solid var(--color-border);
+    padding: 16px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--color-surface);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.logo-icon {
+    color: var(--color-accent);
+    font-size: 14px;
+}
+
+.logo-text {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.status-badge {
+    font-family: var(--font-mono);
+    font-size: 8px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border: 1px solid var(--color-border);
+    border-radius: 6px;
+    color: var(--color-text-secondary);
+}
+
+/* Main Layout Positioning */
+.main-content {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 24px;
+}
+
+.workspace-wrapper {
+    width: 100%;
+    max-width: 440px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* 3. THEME SELECTOR ROW (TOP CONTROLS) */
+.switcher-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.switcher-btn {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    padding: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    cursor: pointer;
+    user-select: none;
+}
+
+/* Tiny preview indicators in the switcher buttons */
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    border: 1px solid var(--color-border);
+}
+
+.dot-light { background-color: #FFFFFF; }
+.dot-dark { background-color: #0A0A0A; }
+.dot-retro { background-color: #FB9E26; }
+
+.btn-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--color-text-secondary);
+}
+
+/* Dynamic button highlight states using :has() matching sibling states */
+body:has(#theme-light:checked) #btn-light,
+body:has(#theme-dark:checked) #btn-dark,
+body:has(#theme-retro:checked) #btn-retro {
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 1.5px var(--color-accent);
+}
+
+body:has(#theme-light:checked) #btn-light .btn-label,
+body:has(#theme-dark:checked) #btn-dark .btn-label,
+body:has(#theme-retro:checked) #btn-retro .btn-label {
+    color: var(--color-text-primary);
+}
+
+/* 4. SINGLE PREVIEW CARD */
+.preview-card {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-badge {
+    font-size: 8px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 3px 8px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    color: var(--color-text-secondary);
+}
+
+.card-sys {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: var(--color-text-secondary);
+}
+
+.card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.card-title {
+    font-size: 20px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    color: var(--color-text-primary);
+}
+
+.card-paragraph {
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--color-text-secondary);
+}
+
+.card-footer {
+    margin-top: 4px;
+}
+
+.card-action-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--color-accent);
+    color: var(--color-accent-text);
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+}
+
+.card-action-btn:hover {
+    opacity: 0.9;
+}
+
+/* 5. SYSTEM FOOTER */
+.footer {
+    border-top: 1px solid var(--color-border);
+    padding: 16px;
+    text-align: center;
+    font-size: 9px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--color-text-secondary);
+    background-color: var(--color-surface);
+}
+
+.footer .credit-text {
+    font-size: 7px;
+    opacity: 0.6;
+}

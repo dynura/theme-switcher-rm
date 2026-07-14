@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Theme Switcher with CSS Variable</title>
+    <meta name="description" content="To organize a stylesheet around design tokens and use CSS state to swap those tokens.">
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <input type="radio" name="theme-select" id="theme-light" checked class="sr-only">
+    <input type="radio" name="theme-select" id="theme-dark" class="sr-only">
+    <input type="radio" name="theme-select" id="theme-retro" class="sr-only">
+
+    <div class="app-container">
+        
+    <header class="header">
+        <div class="brand">
+            <span class="logo-icon">◼</span>
+            <span class="logo-text">Theme_Control</span>
+        </div>
+        <span class="status-badge">NATIVE_CSS = TRUE</span>
+    </header>
+
+    <main class="main-content">
+        <div class="workspace-wrapper">
+            
+            <div class="switcher-row">
+            <label for="theme-light" class="switcher-btn" id="btn-light">
+                <span class="dot dot-light"></span>
+                <span class="btn-label">Light</span>
+            </label>
+            
+            <label for="theme-dark" class="switcher-btn" id="btn-dark">
+                <span class="dot dot-dark"></span>
+                <span class="btn-label">Dark</span>
+            </label>
+            
+            <label for="theme-retro" class="switcher-btn" id="btn-retro">
+                <span class="dot dot-retro"></span>
+                <span class="btn-label">Retro</span>
+            </label>
+            </div>
+
+            <section class="preview-card">
+            <div class="card-header">
+                <span class="card-badge">Token Engine Active</span>
+                <span class="card-sys">SYS_v1.0</span>
+            </div>
+            
+            <div class="card-body">
+                <h2 class="card-title">Dynamic UI Preview</h2>
+                <p class="card-paragraph">
+                This card is styled completely through central design tokens. When you select a theme from the row above, the underlying color properties are swapped without mutating the HTML markup.
+                </p>
+            </div>
+
+            <div class="card-footer">
+                <button class="card-action-btn">Execute Action</button>
+            </div>
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 HTML & CSS Project. For personal use only.</p>
+        <p class="credit-text">Inspired by the roadmap.sh component engineering tracks.</p>
+    </footer>
+
+</body>
+</html>
